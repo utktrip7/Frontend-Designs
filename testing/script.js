@@ -1,15 +1,15 @@
-let boxes = document.getElementsByClassName("box");
+let element = document.querySelector("body");
+let button = document.querySelector("button");
 
-console.log(boxes);
+// console.log(bgColor);
 
-let arr = Array.from(boxes);
-
-let i = 0;
-
-for (i = 0; i < arr.length; i++) {
-  let a = Math.floor(Math.random() * 256);
-  let b = Math.floor(Math.random() * 256);
-  let c = Math.floor(Math.random() * 256);
-  let color = "rgb(" + a + "," + b + "," + c + ")";
-  document.getElementsByClassName("box")[i].style.backgroundColor = color;
-}
+button.addEventListener("click", () => {
+  let bgColor = window.getComputedStyle(element).backgroundColor;
+  if (bgColor === "rgb(255, 255, 255)") {
+    element.style.backgroundColor = "rgb(0, 0, 0)";
+    button.innerText = "Light Mode";
+  } else {
+    element.style.backgroundColor = "rgb(255, 255, 255)";
+    button.innerText = "Dark Mode";
+  }
+});
